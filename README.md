@@ -31,15 +31,16 @@ This will give you several options to debug tests. Note: coverage may not be acc
 
 ### Nala end-to-end tests
 
-Run the demo against stage, including repeated runs in all three desktop browsers:
+Run the published media fixture against stage in all three desktop browsers:
 
 ```sh
-LOCAL_TEST_LIVE_URL=https://stage--edu--adobecom.aem.live npx playwright test nala/blocks/demo/demo.test.cjs --project=edu-live-chromium --project=edu-live-firefox --project=edu-live-webkit --repeat-each=5
+LOCAL_TEST_LIVE_URL=https://stage--edu--adobecom.aem.live npx playwright test nala/blocks/media/media.test.cjs --project=edu-live-chromium --project=edu-live-firefox --project=edu-live-webkit
 ```
 
-The demo fixture uses the configured base URL and checks the main demo heading.
-Demo and media tests resolve their paths against that URL, with or without a
-trailing slash.
+Media tests resolve their fixture path against the configured base URL, with or
+without a trailing slash. The temporary demo suite has been removed, but media
+coverage still uses `/drafts/nala/demo/demo-page`; retain that published page
+until the media fixture is migrated.
 
 The entitlement-check integration tests always use the local checkout. Playwright
 starts and stops a loopback-only Web Dev Server on port 2001 automatically; keep
@@ -57,6 +58,50 @@ npm run nala <branch>
 
 Published-page tests use the selected branch URL; entitlement fixtures use the
 local server regardless of that URL.
+
+#### Repo-owned block coverage
+
+The `prompt-card`, `edu-hero-video`, `unity`, and `test-lana` suites also use
+the loopback fixture server and import block JavaScript and CSS from this
+checkout. They follow the `.page.cjs`, `.spec.cjs`, and `.test.cjs` conventions.
+Run all four in the same three browsers selected by CI:
+
+```sh
+npx playwright test --grep @edu-blocks --project=edu-live-chromium --project=edu-live-firefox --project=edu-live-webkit --reporter=list
+```
+
+Use an individual block tag, such as `--grep @prompt-card`, for a targeted run.
+The existing PR/push workflow discovers these suites automatically; they are
+not tagged `@nopr`. PR `@` labels still filter tests through `pr.run.sh`.
+No publishing of `/drafts/nala/blocks` or `test/` is needed for these suites.
+Missing fixture files, stylesheets, block imports, and required Milo responses
+fail tests rather than being skipped.
+
+Prompt coverage includes standalone and template overrides, groups and inline
+template/groups, filtered JSON and empty/unavailable responses, click/Enter/Space
+copying, toast dismissal/timeout, repeated live announcements, and row-limited
+View all. Clipboard writes are captured without browser permission prompts.
+The fixture supplies grid columns and a fixed-height frame because section layout
+belongs to the site, not the prompt block. This isolates width changes from
+height feedback when cards are hidden; the block's real ResizeObserver and
+styles handle hiding and expansion.
+
+Hero coverage uses the real upstream Milo background decorator, including
+background-row selection, picture-in-picture attributes, color backgrounds,
+constrained width, rounded variants, and responsive visibility at 599/600/601px.
+At exactly 600px both mobile and desktop are visible under the current CSS.
+Video elements have no remote media sources: codec playback, loading, and motion
+behavior are not covered.
+
+Unity coverage mocks only the external workflow module and verifies the actual
+EDU delegation contract: authored element, education workflow, library selection,
+`v2`, awaited completion, invalid branch rejection, and propagated errors.
+It does not claim coverage of the external Unity UI; the wrapper is intentionally
+hidden. No published education-workflow integration fixture is configured.
+LANA coverage captures exact logging calls for click/keyboard activation and
+late logger availability without loading telemetry or site bootstrap.
+Milo utilities are proxied from `main--milo--adobecom.aem.live`, as in the
+entitlement integration suite, so those tests require network access.
 
 CI retains one retry and succeeds when a test recovers. The custom summary counts
 each final test once and reports flaky tests separately from expected passes,
