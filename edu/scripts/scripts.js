@@ -104,7 +104,7 @@ const CONFIG = {
   },
   locales: {
     // Americas
-    ar: { ietf: 'es-AR', tk: 'oln4yqj.css' },
+    ar: { ietf: 'es-AR', tk: 'oln4yqj.css', base: 'es' },
     ara: {
       ietf: 'ar',
       tk: 'nwq1mna.css',
@@ -114,11 +114,11 @@ const CONFIG = {
     br: { ietf: 'pt-BR', tk: 'inq1xob.css' },
     ca: { ietf: 'en-CA', tk: 'pps7abe.css', base: '' },
     ca_fr: { ietf: 'fr-CA', tk: 'vrk5vyv.css', base: 'fr' },
-    cl: { ietf: 'es-CL', tk: 'oln4yqj.css' },
-    co: { ietf: 'es-CO', tk: 'oln4yqj.css' },
+    cl: { ietf: 'es-CL', tk: 'oln4yqj.css', base: 'es' },
+    co: { ietf: 'es-CO', tk: 'oln4yqj.css', base: 'es' },
     la: { ietf: 'es-LA', tk: 'oln4yqj.css' },
-    mx: { ietf: 'es-MX', tk: 'oln4yqj.css' },
-    pe: { ietf: 'es-PE', tk: 'oln4yqj.css' },
+    mx: { ietf: 'es-MX', tk: 'oln4yqj.css', base: 'es' },
+    pe: { ietf: 'es-PE', tk: 'oln4yqj.css', base: 'es' },
     '': {
       ietf: 'en-US',
       tk: 'hah7vzn.css',
@@ -131,7 +131,7 @@ const CONFIG = {
     africa: { ietf: 'en', tk: 'pps7abe.css', base: '' },
     be_fr: { ietf: 'fr-BE', tk: 'vrk5vyv.css', base: 'fr' },
     be_en: { ietf: 'en-BE', tk: 'pps7abe.css', base: '' },
-    be_nl: { ietf: 'nl-BE', tk: 'cya6bri.css' },
+    be_nl: { ietf: 'nl-BE', tk: 'cya6bri.css', base: 'nl' },
     cy_en: { ietf: 'en-CY', tk: 'pps7abe.css', base: '' },
     dk: { ietf: 'da-DK', tk: 'aaz7dvd.css' },
     de: { ietf: 'de-DE', tk: 'vin7zsi.css' },
@@ -149,7 +149,7 @@ const CONFIG = {
     it: { ietf: 'it-IT', tk: 'bbf5pok.css' },
     lv: { ietf: 'lv-LV', tk: 'aaz7dvd.css' },
     lt: { ietf: 'lt-LT', tk: 'aaz7dvd.css' },
-    lu_de: { ietf: 'de-LU', tk: 'vin7zsi.css' },
+    lu_de: { ietf: 'de-LU', tk: 'vin7zsi.css', base: 'de' },
     lu_en: { ietf: 'en-LU', tk: 'pps7abe.css', base: '' },
     lu_fr: { ietf: 'fr-LU', tk: 'vrk5vyv.css', base: 'fr' },
     hu: { ietf: 'hu-HU', tk: 'aaz7dvd.css' },
@@ -158,20 +158,20 @@ const CONFIG = {
     nl: { ietf: 'nl-NL', tk: 'cya6bri.css' },
     no: { ietf: 'no-NO', tk: 'aaz7dvd.css' },
     pl: { ietf: 'pl-PL', tk: 'aaz7dvd.css' },
-    pt: { ietf: 'pt-BR', tk: 'inq1xob.css' },
+    pt: { ietf: 'pt-BR', tk: 'inq1xob.css', base: 'br' },
     ro: { ietf: 'ro-RO', tk: 'aaz7dvd.css' },
     sa_en: { ietf: 'en', tk: 'pps7abe.css', base: '' },
-    ch_de: { ietf: 'de-CH', tk: 'vin7zsi.css' },
+    ch_de: { ietf: 'de-CH', tk: 'vin7zsi.css', base: 'de' },
     si: { ietf: 'sl-SI', tk: 'aaz7dvd.css' },
     sk: { ietf: 'sk-SK', tk: 'aaz7dvd.css' },
     ch_fr: { ietf: 'fr-CH', tk: 'vrk5vyv.css', base: 'fr' },
     fi: { ietf: 'fi-FI', tk: 'aaz7dvd.css' },
     se: { ietf: 'sv-SE', tk: 'fpk1pcd.css' },
-    ch_it: { ietf: 'it-CH', tk: 'bbf5pok.css' },
+    ch_it: { ietf: 'it-CH', tk: 'bbf5pok.css', base: 'it' },
     tr: { ietf: 'tr-TR', tk: 'aaz7dvd.css' },
     ae_en: { ietf: 'en', tk: 'pps7abe.css', base: '' },
     uk: { ietf: 'en-GB', tk: 'pps7abe.css' },
-    at: { ietf: 'de-AT', tk: 'vin7zsi.css' },
+    at: { ietf: 'de-AT', tk: 'vin7zsi.css', base: 'de' },
     cz: { ietf: 'cs-CZ', tk: 'aaz7dvd.css' },
     bg: { ietf: 'bg-BG', tk: 'aaz7dvd.css' },
     ru: {
@@ -181,9 +181,9 @@ const CONFIG = {
     },
     ua: { ietf: 'uk-UA', tk: 'aaz7dvd.css' },
     il_he: { ietf: 'he', tk: 'nwq1mna.css', dir: 'rtl' },
-    ae_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl' },
+    ae_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl', base: 'ara' },
     mena_ar: { ietf: 'ar', tk: 'dis2dpj.css', dir: 'rtl' },
-    sa_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl' },
+    sa_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl', base: 'ara' },
     // Asia Pacific
     au: { ietf: 'en-GB', tk: 'pps7abe.css' },
     hk_en: { ietf: 'en-HK', tk: 'pps7abe.css', base: '' },
@@ -200,9 +200,9 @@ const CONFIG = {
     in_hi: { ietf: 'hi', tk: 'aaa8deh.css' },
     th_th: { ietf: 'th', tk: 'lqo2bst.css' },
     cn: { ietf: 'zh-Hans', tk: 'puu3xkp' },
-    zh: { ietf: 'zh-Hant', tk: 'jay0ecd' },
-    hk_zh: { ietf: 'zh-HK', tk: 'jay0ecd' },
-    tw: { ietf: 'zh-TW', tk: 'jay0ecd' },
+    'zh-hant': { ietf: 'zh-Hant', tk: 'jay0ecd' },
+    hk_zh: { ietf: 'zh-HK', tk: 'jay0ecd', base: 'zh-hant' },
+    tw: { ietf: 'zh-TW', tk: 'jay0ecd', base: 'zh-hant' },
     jp: { ietf: 'ja-JP', tk: 'dvg6awq' },
     kr: { ietf: 'ko-KR', tk: 'qjs5sfm' },
     // Langstore Support.
@@ -210,20 +210,20 @@ const CONFIG = {
     // geo expansion MWPW-125686
     za: { ietf: 'en-GB', tk: 'pps7abe.css', base: '' }, // South Africa (GB English)
     ng: { ietf: 'en-GB', tk: 'pps7abe.css', base: '' }, // Nigeria (GB English)
-    cr: { ietf: 'es-419', tk: 'oln4yqj.css' }, // Costa Rica (Spanish Latin America)
-    ec: { ietf: 'es-419', tk: 'oln4yqj.css' }, // Ecuador (Spanish Latin America)
-    pr: { ietf: 'es-419', tk: 'oln4yqj.css' }, // Puerto Rico (Spanish Latin America)
-    gt: { ietf: 'es-419', tk: 'oln4yqj.css' }, // Guatemala (Spanish Latin America)
-    eg_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl' }, // Egypt (Arabic)
-    kw_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl' }, // Kuwait (Arabic)
-    qa_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl' }, // Qatar (Arabic)
+    cr: { ietf: 'es-419', tk: 'oln4yqj.css', base: 'es' }, // Costa Rica (Spanish Latin America)
+    ec: { ietf: 'es-419', tk: 'oln4yqj.css', base: 'es' }, // Ecuador (Spanish Latin America)
+    pr: { ietf: 'es-419', tk: 'oln4yqj.css', base: 'es' }, // Puerto Rico (Spanish Latin America)
+    gt: { ietf: 'es-419', tk: 'oln4yqj.css', base: 'es' }, // Guatemala (Spanish Latin America)
+    eg_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl', base: 'ara' }, // Egypt (Arabic)
+    kw_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl', base: 'ara' }, // Kuwait (Arabic)
+    qa_ar: { ietf: 'ar', tk: 'nwq1mna.css', dir: 'rtl', base: 'ara' }, // Qatar (Arabic)
     eg_en: { ietf: 'en-GB', tk: 'pps7abe.css', base: '' }, // Egypt (GB English)
     kw_en: { ietf: 'en-GB', tk: 'pps7abe.css', base: '' }, // Kuwait (GB English)
     qa_en: { ietf: 'en-GB', tk: 'pps7abe.css', base: '' }, // Qatar (GB English)
-    gr_el: { ietf: 'el', tk: 'fnx0rsr.css' }, // Greece (Greek)
+    gr_el: { ietf: 'el', tk: 'fnx0rsr.css', base: 'el' }, // Greece (Greek)
     vn_en: { ietf: 'en-GB', tk: 'hah7vzn.css', base: '' },
     vn_vi: { ietf: 'vi', tk: 'qxw8hzm.css' },
-    cis_ru: { ietf: 'ru', tk: 'qxw8hzm.css' },
+    cis_ru: { ietf: 'ru', tk: 'qxw8hzm.css', base: 'ru' },
     cis_en: { ietf: 'en', tk: 'pps7abe.css', base: '' },
   },
   prodDomains: ['www.adobe.com', 'helpx.adobe.com', 'express.adobe.com', 'blog.adobe.com', 'business.adobe.com'],
