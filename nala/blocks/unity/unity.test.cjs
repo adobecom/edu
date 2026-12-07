@@ -1,9 +1,9 @@
 const { test, expect } = require('@playwright/test');
-const Unity = require('./unity.page.cjs');
+const Unity = require('./unity.fixture.page.cjs');
 const { html, branches } = require('./unity.spec.cjs');
 
 let fixture;
-test.describe('Unity delegation @unity @edu-blocks', () => {
+test.describe('Isolated Unity delegation @unity @edu-blocks @isolated', () => {
   test.beforeEach(async ({ page }) => { fixture = new Unity(page); });
   test.afterEach(async () => { await fixture.close(); });
 
@@ -28,7 +28,7 @@ test.describe('Unity delegation @unity @edu-blocks', () => {
   test('invalid development branch rejects before importing a workflow', async () => {
     await fixture.open(html, '?unitylibs=invalid.branch', 'localhost');
     await fixture.mockWorkflow();
-    await expect(fixture.decorate()).rejects.toThrow('Invalid branch name.');
+    expect(await fixture.decorate('Invalid branch name.')).toBe('Invalid branch name.');
     expect(fixture.imports).toEqual([]);
   });
 
@@ -38,6 +38,6 @@ test.describe('Unity delegation @unity @edu-blocks', () => {
       contentType: 'application/javascript',
       body: 'export default async function init() { throw new Error("Workflow initialization failed"); }',
     }));
-    await expect(fixture.decorate()).rejects.toThrow('Workflow initialization failed');
+    expect(await fixture.decorate('Workflow initialization failed')).toBe('Workflow initialization failed');
   });
 });

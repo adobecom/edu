@@ -42,6 +42,7 @@ const config = {
     trace: 'on-first-retry',
     baseURL:
       process.env.PR_BRANCH_LIVE_URL
+      || process.env.PR_BRANCH_LIVE_URL_GH
       || process.env.LOCAL_TEST_LIVE_URL
       || BASE_URLS.main,
   },

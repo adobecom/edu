@@ -1,10 +1,14 @@
-const BlockFixture = require('../../libs/block-fixture.cjs');
+const { expect } = require('@playwright/test');
+const PublishedBlock = require('../../libs/published-block.cjs');
 
-class HeroVideo extends BlockFixture {
+class HeroVideo extends PublishedBlock {
   constructor(page) {
-    super(page, 'edu-hero-video');
-    this.mobile = this.block.locator('.mobile-only');
-    this.desktop = this.block.locator('.desktop-only');
+    super(page, 'main .edu-hero-video');
+  }
+
+  async open(baseURL, feature) {
+    await super.open(baseURL, feature);
+    await expect(this.block.and(this.page.locator('[data-block-status="loaded"]'))).toHaveCount(feature.count);
   }
 }
 

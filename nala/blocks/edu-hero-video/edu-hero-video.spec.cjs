@@ -5,6 +5,13 @@ const hero = (classes = '') => `<div class="edu-hero-video ${classes}">
 </div>`;
 
 module.exports = {
+  features: [{
+    path: '/drafts/nala/blocks/edu-hero-video',
+    heading: 'EDU hero video QA',
+    count: 4,
+    mobileAsset: 'media_196eb303a7c8dc3aeaff6bc73654730add9169bd0.mp4',
+    desktopAsset: 'media_195c04c759ded21e7ce7cb32fd4c388ea2aeadfc6.mp4',
+  }],
   hero,
   widths: [
     { width: 390, mobile: true, desktop: false },

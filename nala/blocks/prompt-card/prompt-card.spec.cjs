@@ -12,6 +12,13 @@ const group = (classes = 'group', config = '') => `<div class="section" style="d
 </div>`;
 
 module.exports = {
+  features: [{
+    path: '/drafts/nala/blocks/prompt-card',
+    heading: 'EDU prompt-card QA',
+    count: 4,
+    titles: ['Summarize', 'Practice', 'Explain', 'Review'],
+    prompts: ['Summarize this lesson.', 'Create practice questions.', 'Explain the key concepts.', 'Review my notes.'],
+  }],
   card,
   group,
   prompts,

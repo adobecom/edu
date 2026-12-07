@@ -35,17 +35,25 @@ class BlockFixture {
     }), { name: this.name, content: html });
   }
 
-  async decorate() {
-    await this.page.evaluate(async (name) => {
+  async decorate(expectedError) {
+    return this.page.evaluate(async ({ name, expectedError: expected }) => {
       const { default: init } = await import(`/edu/blocks/${name}/${name}.js`);
       const blocks = [...document.querySelectorAll(`.${name}`)];
       if (!blocks.length) throw new Error(`Missing authored ${name} fixture`);
-      // Templates initialize before their dependent cards.
-      await blocks.reduce(async (previous, block) => {
-        await previous;
-        await init(block);
-      }, Promise.resolve());
-    }, this.name);
+      try {
+        // Templates initialize before their dependent cards.
+        await blocks.reduce(async (previous, block) => {
+          await previous;
+          await init(block);
+        }, Promise.resolve());
+      } catch (error) {
+        // Firefox reports evaluate rejections as pageerrors, even for negative tests.
+        if (!expected || error.message !== expected) throw error;
+        return error.message;
+      }
+      if (expected) throw new Error(`Expected ${name} initialization to reject: ${expected}`);
+      return undefined;
+    }, { name: this.name, expectedError });
   }
 
   async close() {

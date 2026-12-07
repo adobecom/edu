@@ -1,9 +1,9 @@
 const { test, expect } = require('@playwright/test');
-const TestLana = require('./test-lana.page.cjs');
+const TestLana = require('./test-lana.fixture.page.cjs');
 const { html, log } = require('./test-lana.spec.cjs');
 
 let fixture;
-test.describe('Test LANA @test-lana @edu-blocks', () => {
+test.describe('Isolated test LANA @test-lana @edu-blocks @isolated', () => {
   test.beforeEach(async ({ page }) => { fixture = new TestLana(page); });
   test.afterEach(async () => { await fixture.close(); });
 

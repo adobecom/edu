@@ -1,16 +1,21 @@
-const BlockFixture = require('../../libs/block-fixture.cjs');
+const PublishedBlock = require('../../libs/published-block.cjs');
 
-class TestLana extends BlockFixture {
+class TestLana extends PublishedBlock {
   constructor(page) {
-    super(page, 'test-lana');
+    super(page, 'main .test-lana');
     this.button = this.block.getByRole('button', { name: 'Log to LANA', exact: true });
   }
 
-  async captureLogs() {
-    await this.page.addInitScript(() => {
+  static async captureLogs(page) {
+    await page.addInitScript(() => {
       window.lanaCalls = [];
       window.lana = { log: (...args) => window.lanaCalls.push(args) };
     });
+  }
+
+  async open(baseURL, feature) {
+    await TestLana.captureLogs(this.page);
+    await super.open(baseURL, feature);
   }
 }
 

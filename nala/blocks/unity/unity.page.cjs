@@ -1,24 +1,11 @@
-const BlockFixture = require('../../libs/block-fixture.cjs');
+const PublishedBlock = require('../../libs/published-block.cjs');
 
-class Unity extends BlockFixture {
+class Unity extends PublishedBlock {
   constructor(page) {
-    super(page, 'unity');
-    this.imports = [];
-  }
-
-  async mockWorkflow() {
-    await this.page.route('**/unitylibs/core/workflow/workflow.js', (route) => {
-      this.imports.push(route.request().url());
-      return route.fulfill({
-        contentType: 'application/javascript',
-        headers: { 'access-control-allow-origin': '*' },
-        body: `export default async function init(element, workflow, libs, version) {
-          window.unityCall = { sameElement: element === document.querySelector('.unity'), workflow, libs, version, text: element.textContent.trim() };
-          await new Promise((resolve) => { window.completeUnity = resolve; });
-          window.unityCompleted = true;
-        }`,
-      });
-    });
+    super(page, 'main .unity');
+    this.host = page.locator('main .aside');
+    this.widget = this.host.locator('.unity-widget');
+    this.chooseImage = this.widget.getByRole('link', { name: /^Choose image/ });
   }
 }
 

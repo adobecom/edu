@@ -1,9 +1,9 @@
 const { test, expect } = require('@playwright/test');
-const HeroVideo = require('./edu-hero-video.page.cjs');
+const HeroVideo = require('./edu-hero-video.fixture.page.cjs');
 const { hero, widths, rounded } = require('./edu-hero-video.spec.cjs');
 
 let fixture;
-test.describe('EDU hero video @edu-hero-video @edu-blocks', () => {
+test.describe('Isolated EDU hero video @edu-hero-video @edu-blocks @isolated', () => {
   test.beforeEach(async ({ page }) => { fixture = new HeroVideo(page); });
   test.afterEach(async () => { await fixture.close(); });
 

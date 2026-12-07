@@ -1,11 +1,11 @@
 const { test, expect } = require('@playwright/test');
-const PromptCard = require('./prompt-card.page.cjs');
+const PromptCard = require('./prompt-card.fixture.page.cjs');
 const {
   card, group, prompts, standalone, template, templateGroup,
 } = require('./prompt-card.spec.cjs');
 
 let fixture;
-test.describe('Prompt card @prompt-card @edu-blocks', () => {
+test.describe('Isolated prompt card @prompt-card @edu-blocks @isolated', () => {
   test.beforeEach(async ({ page }) => { fixture = new PromptCard(page); });
   test.afterEach(async () => { await fixture.close(); });
 

@@ -61,23 +61,56 @@ local server regardless of that URL.
 
 #### Repo-owned block coverage
 
-The `prompt-card`, `edu-hero-video`, `unity`, and `test-lana` suites also use
-the loopback fixture server and import block JavaScript and CSS from this
-checkout. They follow the `.page.cjs`, `.spec.cjs`, and `.test.cjs` conventions.
+The `prompt-card`, `edu-hero-video`, `unity`, and `test-lana` primary suites follow
+the Express published-page model. Their `.page.cjs` and `.spec.cjs` files describe
+real DA-authored pages at `/drafts/nala/blocks/<block>`, and
+`.published.test.cjs` runs against the configured branch's normal site bootstrap.
+The four pages are authored in
+[`adobecom/edu/drafts/nala/blocks`](https://da.live/#/adobecom/edu/drafts/nala/blocks);
+publish fixture changes before running the suites. Tests do not inject authored
+markup or manually initialize blocks.
 Run all four in the same three browsers selected by CI:
 
 ```sh
-npx playwright test --grep @edu-blocks --project=edu-live-chromium --project=edu-live-firefox --project=edu-live-webkit --reporter=list
+LOCAL_TEST_LIVE_URL=https://main--edu--adobecom.aem.live npx playwright test --grep @edu-blocks --project=edu-live-chromium --project=edu-live-firefox --project=edu-live-webkit --reporter=list
 ```
 
 Use an individual block tag, such as `--grep @prompt-card`, for a targeted run.
 The existing PR/push workflow discovers these suites automatically; they are
 not tagged `@nopr`. PR `@` labels still filter tests through `pr.run.sh`.
-No publishing of `/drafts/nala/blocks` or `test/` is needed for these suites.
-Missing fixture files, stylesheets, block imports, and required Milo responses
-fail tests rather than being skipped.
+Use `--grep @published` for only the primary suites, or `--grep @isolated`
+for the supplemental checkout fixtures. PR execution uses the branch URL exported
+by `pr.run.sh`; failed branch health checks stop setup rather than falling back
+to main. AEM can return authored HTML even for an undeployed code branch; required
+decoration checks still fail in that case.
+Missing published pages, unexpected redirects, authored content, or required
+decoration fail the primary suites rather than being skipped.
 
-Prompt coverage includes standalone and template overrides, groups and inline
+Published prompt coverage verifies the standalone and grouped cards, click and
+keyboard copying, toast dismissal and repeated live announcements at desktop and
+mobile widths. Hero coverage verifies actual mobile/desktop MP4 responses,
+decorated sources, picture-in-picture attributes, constrained/rounded variants
+and the 599/600/601px boundary. Decoded video metadata is checked only when the
+browser supports the authored H.264 codec; unsupported builds get an explicit
+test annotation, not a skipped page test. WebKit decodes these assets on the
+development Mac; bundled Chromium does not.
+
+The published Unity page uses a real Milo Aside and the real external Photoshop
+workflow, with direct `product-icon`, `removebg`, and `upload` list items.
+Tests verify controls, image loading and keyboard file-chooser activation at
+desktop/mobile widths without supplying files or invoking image-processing APIs.
+Nested slider items authored by DA currently introduce paragraph wrappers that
+the upstream feature selector does not recognize; this fixture avoids that
+unsupported shape. The Unity wrapper itself is deliberately hidden.
+Published LANA coverage captures the block's exact click/keyboard logging calls
+before navigation, so activating the test button does not send real LANA events.
+
+Supplemental `.fixture.page.cjs` and `.test.cjs` suites use the loopback server
+and import block JavaScript/CSS from the local checkout. No publishing of `test/`
+is needed. Missing fixture files, stylesheets, block imports and required Milo
+responses fail these tests rather than being skipped.
+
+Supplemental prompt coverage includes standalone and template overrides, groups and inline
 template/groups, filtered JSON and empty/unavailable responses, click/Enter/Space
 copying, toast dismissal/timeout, repeated live announcements, and row-limited
 View all. Clipboard writes are captured without browser permission prompts.
@@ -86,19 +119,20 @@ belongs to the site, not the prompt block. This isolates width changes from
 height feedback when cards are hidden; the block's real ResizeObserver and
 styles handle hiding and expansion.
 
-Hero coverage uses the real upstream Milo background decorator, including
+Supplemental hero coverage uses the real upstream Milo background decorator, including
 background-row selection, picture-in-picture attributes, color backgrounds,
 constrained width, rounded variants, and responsive visibility at 599/600/601px.
 At exactly 600px both mobile and desktop are visible under the current CSS.
-Video elements have no remote media sources: codec playback, loading, and motion
-behavior are not covered.
+These isolated video elements have no remote media sources; loading coverage
+belongs to the published suites. Neither suite claims playback/motion coverage.
 
-Unity coverage mocks only the external workflow module and verifies the actual
+Supplemental Unity coverage mocks only the external workflow module and verifies the actual
 EDU delegation contract: authored element, education workflow, library selection,
 `v2`, awaited completion, invalid branch rejection, and propagated errors.
-It does not claim coverage of the external Unity UI; the wrapper is intentionally
-hidden. No published education-workflow integration fixture is configured.
-LANA coverage captures exact logging calls for click/keyboard activation and
+Negative tests pass the exact expected initialization error to `decorate()`.
+It captures matching rejections inside the browser to avoid Firefox reporting
+them again as `pageerror` events; unexpected errors still fail fixture teardown.
+Supplemental LANA coverage captures exact logging calls for click/keyboard activation and
 late logger availability without loading telemetry or site bootstrap.
 Milo utilities are proxied from `main--milo--adobecom.aem.live`, as in the
 entitlement integration suite, so those tests require network access.

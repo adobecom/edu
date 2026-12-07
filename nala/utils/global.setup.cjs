@@ -40,9 +40,8 @@ async function getGitHubPRBranchLiveUrl() {
   }
 
   try {
-    if (await isBranchURLValid(prBranchLiveUrl)) {
-      process.env.PR_BRANCH_LIVE_URL = prBranchLiveUrl;
-    }
+    if (!await isBranchURLValid(prBranchLiveUrl)) throw new Error('Required PR branch URL is unavailable.');
+    process.env.PR_BRANCH_LIVE_URL = prBranchLiveUrl;
     console.info('GH Ref        : ', prReference);
     console.info('GH Head Ref   : ', prHeadReference);
     console.info('PR Repository : ', repository);
