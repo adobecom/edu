@@ -12,6 +12,9 @@ test.describe('Published prompt card @prompt-card @edu-blocks @published', () =>
       await expect(block.block.locator('.prompt-title')).toHaveText(feature.titles);
       await expect(block.block.locator('.prompt-copy')).toHaveText(feature.prompts);
       await expect(block.block.first().getByRole('button')).toHaveAccessibleName(`Copy lesson ${feature.prompts[0]}`);
+      // Keep the five-second autohide from racing click actionability in CI.
+      await page.clock.install();
+      await page.clock.pauseAt(new Date(Date.now() + 1000));
       await block.block.first().locator('.prompt-title').click();
       await expect(block.toast).toBeVisible();
       await expect(block.toast).toHaveText('Lesson copied');

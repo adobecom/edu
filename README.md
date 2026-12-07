@@ -88,9 +88,13 @@ decoration fail the primary suites rather than being skipped.
 
 Published prompt coverage verifies the standalone and grouped cards, click and
 keyboard copying, toast dismissal and repeated live announcements at desktop and
-mobile widths. Hero coverage verifies actual mobile/desktop MP4 responses,
+mobile widths. Copy interactions pause the browser clock after decoration so
+toast autohide cannot race click actionability; supplemental tests separately
+verify the timeout. Hero coverage verifies actual mobile/desktop MP4 responses,
 decorated sources, picture-in-picture attributes, constrained/rounded variants
-and the 599/600/601px boundary. Decoded video metadata is checked only when the
+and the 599/600/601px boundary. Media checks exclude WebKit's status-zero
+placeholder events and validate headers on actual HTTP responses.
+Decoded video metadata is checked only when the
 browser supports the authored H.264 codec; unsupported builds get an explicit
 test annotation, not a skipped page test. WebKit decodes these assets on the
 development Mac; bundled Chromium does not.

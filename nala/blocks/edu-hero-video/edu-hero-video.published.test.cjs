@@ -7,12 +7,13 @@ test.describe('Published hero video @edu-hero-video @edu-blocks @published', () 
     const block = new HeroVideo(page);
     const feature = features[0];
     const [response] = await Promise.all([
-      page.waitForResponse((res) => res.url().includes(feature.desktopAsset)),
+      page.waitForResponse((res) => res.url().includes(feature.desktopAsset) && res.status() > 0),
       block.open(baseURL, feature),
     ]);
     expect(response.ok()).toBe(true);
-    expect(response.headers()['content-type']).toMatch(/^video\/mp4/);
-    expect(Number(response.headers()['content-length'])).toBeGreaterThan(0);
+    const headers = await response.allHeaders();
+    expect(headers['content-type']).toMatch(/^video\/mp4/);
+    expect(Number(headers['content-length'])).toBeGreaterThan(0);
     const supportsH264 = await page.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"') !== '');
     if (!supportsH264) {
       test.info().annotations.push({
@@ -54,12 +55,12 @@ test.describe('Published hero video @edu-hero-video @edu-blocks @published', () 
     const block = new HeroVideo(page);
     await page.setViewportSize({ width: 390, height: 900 });
     const [response] = await Promise.all([
-      page.waitForResponse((res) => res.url().includes(features[0].mobileAsset)),
+      page.waitForResponse((res) => res.url().includes(features[0].mobileAsset) && res.status() > 0),
       block.open(baseURL, features[0]),
     ]);
     const hero = block.block.first();
     expect(response.ok()).toBe(true);
-    expect(response.headers()['content-type']).toMatch(/^video\/mp4/);
+    expect(await response.headerValue('content-type')).toMatch(/^video\/mp4/);
     await expect(hero.locator('.mobile-only video source')).toHaveAttribute('src', new RegExp(features[0].mobileAsset.replace('.', '\\.')));
     const supportsH264 = await page.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"') !== '');
     if (supportsH264) {
