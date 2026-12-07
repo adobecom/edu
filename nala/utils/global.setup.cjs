@@ -3,13 +3,11 @@
 const { execSync } = require('child_process');
 const { isBranchURLValid } = require('../libs/baseurl.cjs');
 
-// Dynamically load PROJECT, ORG, BASE_URLS
-let PROJECT, ORG, BASE_URLS, getBranchUrl;
+let BASE_URLS;
 try {
-  ({ PROJECT, ORG, BASE_URLS } = require('../libs/config.js'));
-  ({ getBranchUrl } = require('../libs/constants.cjs'));
+  ({ BASE_URLS } = require('../libs/config.js'));
 } catch {
-  ({ DEFAULT_REPO: PROJECT, DEFAULT_ORG: ORG, BASE_URLS, getBranchUrl } = require('../libs/constants.cjs'));
+  ({ BASE_URLS } = require('../libs/constants.cjs'));
 }
 
 async function getGitHubPRBranchLiveUrl() {
