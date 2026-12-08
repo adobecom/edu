@@ -2,14 +2,13 @@
 
 const { execSync } = require('child_process');
 const { isBranchURLValid } = require('../libs/baseurl.cjs');
+const { getTestBaseUrl } = require('../libs/constants.cjs');
 
-// Dynamically load PROJECT, ORG, BASE_URLS
-let PROJECT, ORG, BASE_URLS, getBranchUrl;
+let BASE_URLS;
 try {
-  ({ PROJECT, ORG, BASE_URLS } = require('../libs/config.js'));
-  ({ getBranchUrl } = require('../libs/constants.cjs'));
+  ({ BASE_URLS } = require('../libs/config.js'));
 } catch {
-  ({ DEFAULT_REPO: PROJECT, DEFAULT_ORG: ORG, BASE_URLS, getBranchUrl } = require('../libs/constants.cjs'));
+  ({ BASE_URLS } = require('../libs/constants.cjs'));
 }
 
 async function getGitHubPRBranchLiveUrl() {
@@ -39,10 +38,18 @@ async function getGitHubPRBranchLiveUrl() {
     prBranchLiveUrl = `https://${prBranch}--${prFromRepoName}--${prFromOrg}.aem.live`;
   }
 
+  const branchLiveUrl = prBranchLiveUrl;
+  prBranchLiveUrl = getTestBaseUrl(BASE_URLS, {
+    ...process.env,
+    PR_BRANCH_LIVE_URL: branchLiveUrl,
+  });
+  if (prBranchLiveUrl !== branchLiveUrl) {
+    console.info('Dependabot PR: testing against stage:', prBranchLiveUrl);
+  }
+
   try {
-    if (await isBranchURLValid(prBranchLiveUrl)) {
-      process.env.PR_BRANCH_LIVE_URL = prBranchLiveUrl;
-    }
+    if (!await isBranchURLValid(prBranchLiveUrl)) throw new Error('Required PR branch URL is unavailable.');
+    process.env.PR_BRANCH_LIVE_URL = prBranchLiveUrl;
     console.info('GH Ref        : ', prReference);
     console.info('GH Head Ref   : ', prHeadReference);
     console.info('PR Repository : ', repository);

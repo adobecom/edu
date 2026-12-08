@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     # Hung steps would otherwise hold the PR check for GitHub's 6-hour default.
     timeout-minutes: 15
+    env:
+      NALA_PR_AUTHOR: ${{ github.event.pull_request.user.login }}
     # Browsers and their OS dependencies come preinstalled in the official
     # Playwright image, so the job no longer runs `playwright install
     # --with-deps` against the runner OS. That step broke every run when
@@ -46,6 +48,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Run branch-selection regression tests
+        run: node --test nala/utils/global.setup.test.mjs
 
       - name: Verify container browsers match @playwright/test
         # Fails in seconds (instead of every test failing on launch) when a
