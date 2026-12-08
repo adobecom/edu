@@ -81,7 +81,15 @@ not tagged `@nopr`. PR `@` labels still filter tests through `pr.run.sh`.
 Use `--grep @published` for only the primary suites, or `--grep @isolated`
 for the supplemental checkout fixtures. PR execution uses the branch URL exported
 by `pr.run.sh`; failed branch health checks stop setup rather than falling back
-to main. AEM can return authored HTML even for an undeployed code branch; required
+to main. Dependabot PRs are the explicit exception: their dependency-only changes
+use the published stage pages while running the PR's installed tooling and local
+fixtures. Both Playwright config and global setup select stage, and a failed stage
+health check still stops execution.
+The workflow supplies the PR author, so contributor-triggered updates to a
+Dependabot PR keep the same target; the actor is used only without author metadata.
+Playwright dependency updates still need a matching container image tag in
+`nala-pr.yml`; the existing browser compatibility check fails on mismatches.
+AEM can return authored HTML even for an undeployed code branch; required
 decoration checks still fail in that case.
 Missing published pages, unexpected redirects, authored content, or required
 decoration fail the primary suites rather than being skipped.
@@ -92,7 +100,8 @@ mobile widths. Copy interactions pause the browser clock after decoration so
 toast autohide cannot race click actionability; supplemental tests separately
 verify the timeout. Hero coverage verifies actual mobile/desktop MP4 responses,
 decorated sources, picture-in-picture attributes, constrained/rounded variants
-and the 599/600/601px boundary. Media checks exclude WebKit's status-zero
+and visibility at 599px and 601px, on either side of the breakpoint.
+Media checks exclude WebKit's status-zero
 placeholder events and validate headers on actual HTTP responses.
 Decoded video metadata is checked only when the
 browser supports the authored H.264 codec; unsupported builds get an explicit
@@ -125,8 +134,10 @@ styles handle hiding and expansion.
 
 Supplemental hero coverage uses the real upstream Milo background decorator, including
 background-row selection, picture-in-picture attributes, color backgrounds,
-constrained width, rounded variants, and responsive visibility at 599/600/601px.
-At exactly 600px both mobile and desktop are visible under the current CSS.
+constrained width, rounded variants, and responsive visibility at 599px and 601px.
+The CSS currently overlaps at exactly 600px; that known defect is not asserted
+as desired behavior and is tracked separately in
+[MWPW-218700](https://jira.corp.adobe.com/browse/MWPW-218700).
 These isolated video elements have no remote media sources; loading coverage
 belongs to the published suites. Neither suite claims playback/motion coverage.
 
@@ -151,6 +162,14 @@ the live PR suite. Run them explicitly:
 
 ```sh
 npx playwright test nala/utils/base-reporter.test.cjs --project=edu-live-chromium --reporter=list
+```
+
+Branch-selection regressions use Node's test runner and run in a dedicated CI
+step on every invocation, independent of PR labels or the live suite's `@nopr`
+filter. They require neither a browser launch nor a published preview:
+
+```sh
+node --test nala/utils/global.setup.test.mjs
 ```
 
 ### Read-only merge setup verification

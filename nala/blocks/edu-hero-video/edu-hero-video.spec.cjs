@@ -16,8 +16,6 @@ module.exports = {
   widths: [
     { width: 390, mobile: true, desktop: false },
     { width: 599, mobile: true, desktop: false },
-    // The authored CSS includes both sides of the boundary.
-    { width: 600, mobile: true, desktop: true },
     { width: 601, mobile: false, desktop: true },
     { width: 1440, mobile: false, desktop: true },
   ],

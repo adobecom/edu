@@ -1,5 +1,5 @@
 const { devices } = require('@playwright/test');
-const { FIXTURE_BASE_URL } = require('./nala/libs/constants.cjs');
+const { FIXTURE_BASE_URL, getTestBaseUrl } = require('./nala/libs/constants.cjs');
 
 let PROJECT; let ORG; let
   BASE_URLS;
@@ -40,11 +40,7 @@ const config = {
   use: {
     actionTimeout: 60000,
     trace: 'on-first-retry',
-    baseURL:
-      process.env.PR_BRANCH_LIVE_URL
-      || process.env.PR_BRANCH_LIVE_URL_GH
-      || process.env.LOCAL_TEST_LIVE_URL
-      || BASE_URLS.main,
+    baseURL: getTestBaseUrl(BASE_URLS),
   },
   projects: [
     {

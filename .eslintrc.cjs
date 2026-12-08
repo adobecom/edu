@@ -29,7 +29,7 @@ module.exports = {
     },
     {
       // Overrides for nala test
-      files: ['nala/**/*.cjs', 'nala/**/*.test.cjs', 'playwright.config.cjs'],
+      files: ['nala/**/*.cjs', 'nala/**/*.mjs', 'nala/**/*.test.cjs', 'playwright.config.cjs'],
       rules: {
         'no-console': 0,
         'import/no-extraneous-dependencies': 0,

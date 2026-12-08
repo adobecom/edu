@@ -16,6 +16,19 @@ function getBranchUrl(branch, repo = DEFAULT_REPO, org = DEFAULT_ORG, path = '')
   return `https://${branch}--${repo}--${org}.aem.live${path.startsWith('/') ? '' : '/'}${path}`;
 }
 
+function getTestBaseUrl(baseUrls, env = process.env) {
+  const prAuthor = env.NALA_PR_AUTHOR || env.GITHUB_ACTOR;
+  if (env.GITHUB_ACTIONS === 'true'
+    && prAuthor === 'dependabot[bot]'
+    && env.GITHUB_REF?.startsWith('refs/pull/')) {
+    return baseUrls.stage;
+  }
+  return env.PR_BRANCH_LIVE_URL
+    || env.PR_BRANCH_LIVE_URL_GH
+    || env.LOCAL_TEST_LIVE_URL
+    || baseUrls.main;
+}
+
 // ✅ Optional extras you can extend:
 const A11Y_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const MAX_A11Y_VIOLATIONS = 0;
@@ -30,6 +43,7 @@ module.exports = {
   FIXTURE_BASE_URL,
   BASE_URLS,
   getBranchUrl,
+  getTestBaseUrl,
   A11Y_TAGS,
   MAX_A11Y_VIOLATIONS,
   SLACK_CHANNEL,

@@ -5,6 +5,10 @@ REPORTER=""
 EXCLUDE_TAGS="--grep-invert nopr"
 EXIT_STATUS=0
 
+# Navigate to the GitHub Action path. Dependencies and browsers are provided
+# by the calling workflow (npm ci step + Playwright container image).
+cd "$GITHUB_ACTION_PATH" || exit
+
 echo "GITHUB_REF: $GITHUB_REF"
 echo "GITHUB_HEAD_REF: $GITHUB_HEAD_REF"
 
@@ -40,6 +44,12 @@ PR_BRANCH_LIVE_URL_GH="https://${FEATURE_BRANCH}--${prRepo}--${prOrg}.aem.live"
 export PR_BRANCH_LIVE_URL_GH
 export PR_NUMBER
 
+PR_BRANCH_LIVE_URL_GH=$(node -e '
+  const { BASE_URLS } = require("./nala/libs/config.js");
+  const { getTestBaseUrl } = require("./nala/libs/constants.cjs");
+  console.log(getTestBaseUrl(BASE_URLS));
+') || exit
+
 echo "PR Branch live URL: $PR_BRANCH_LIVE_URL_GH"
 
 # Convert GitHub Tag(@) labels that can be grepped
@@ -63,10 +73,6 @@ echo "Tags : ${TAGS:-"No @tags or annotations on this PR"}"
 echo "Run Command : npx playwright test ${TAGS} ${EXCLUDE_TAGS} ${REPORTER}"
 echo -e "\n"
 echo "*******************************"
-
-# Navigate to the GitHub Action path. Dependencies and browsers are provided
-# by the calling workflow (npm ci step + Playwright container image).
-cd "$GITHUB_ACTION_PATH" || exit
 
 # Run Playwright tests on the specific projects using root-level playwright.config.js
 # This will be changed later

@@ -2,6 +2,7 @@
 
 const { execSync } = require('child_process');
 const { isBranchURLValid } = require('../libs/baseurl.cjs');
+const { getTestBaseUrl } = require('../libs/constants.cjs');
 
 let BASE_URLS;
 try {
@@ -35,6 +36,15 @@ async function getGitHubPRBranchLiveUrl() {
     prBranchLiveUrl = BASE_URLS.main;
   } else {
     prBranchLiveUrl = `https://${prBranch}--${prFromRepoName}--${prFromOrg}.aem.live`;
+  }
+
+  const branchLiveUrl = prBranchLiveUrl;
+  prBranchLiveUrl = getTestBaseUrl(BASE_URLS, {
+    ...process.env,
+    PR_BRANCH_LIVE_URL: branchLiveUrl,
+  });
+  if (prBranchLiveUrl !== branchLiveUrl) {
+    console.info('Dependabot PR: testing against stage:', prBranchLiveUrl);
   }
 
   try {
