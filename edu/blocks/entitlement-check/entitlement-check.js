@@ -53,6 +53,15 @@ function dispatchAnalytics(name, done) {
   }
 }
 
+// Carry the landing page CGEN (sdid) into Quick Login so each campaign funnel is attributed.
+function getRedirectUrl(host, domain) {
+  const url = new URL(`${host}/apps/all/all-platforms/a/${encodeURIComponent(domain)}`);
+  url.searchParams.set('assign_pac', 'PA-2300');
+  const sdid = new URLSearchParams(window.location.search).get('sdid')?.trim();
+  if (sdid) url.searchParams.set('sdid', sdid);
+  return url.href;
+}
+
 function readConfig(block) {
   const config = {};
   [...block.children].forEach((row) => {
@@ -337,9 +346,7 @@ export default async function init(block) {
     const modalLabel = modal?.getAttribute('aria-label') ?? null;
     try {
       if (eligible) {
-        window.location.assign(
-          `${redirectHost}/apps/all/all-platforms/a/${encodeURIComponent(domain)}?assign_pac=PA-2300&sdid=XFWLH43Y`,
-        );
+        window.location.assign(getRedirectUrl(redirectHost, domain));
         dispose();
       } else {
         showRejection();
