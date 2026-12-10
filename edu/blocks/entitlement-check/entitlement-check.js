@@ -337,8 +337,10 @@ export default async function init(block) {
     const modalLabel = modal?.getAttribute('aria-label') ?? null;
     try {
       if (eligible) {
+        const params = new URLSearchParams(window.location.search);
+        const CGEN = params.get("sdid");
         window.location.assign(
-          `${redirectHost}/apps/all/all-platforms/a/${encodeURIComponent(domain)}?assign_pac=PA-2300&sdid=XFWLH43Y`,
+          `${redirectHost}/apps/all/all-platforms/a/${encodeURIComponent(domain)}?assign_pac=PA-2300${CGEN && `&sdid=${CGEN}`}`,
         );
         dispose();
       } else {
