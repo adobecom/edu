@@ -8,7 +8,7 @@ const fixture = '/test/blocks/entitlement-check/integration.html';
 const service = /^https:\/\/edu-org(?:-stage)?\.adobe\.io\/v1\/entitlements$/;
 const adobeDestination = /^https:\/\/www\.(?:stage\.)?adobe\.com\/apps\/all\/all-platforms\/a\//;
 const stageDestination = 'https://www.stage.adobe.com/apps/all/all-platforms/a/school.example.org'
-  + '?assign_pac=PA-2300&sdid=XFWLH43Y';
+  + '?assign_pac=PA-2300';
 const stageBrowserDestination = stageDestination;
 const progressModule = '**/libs/features/spectrum-web-components/dist/progress-circle.js';
 
@@ -559,8 +559,11 @@ test('long validation copy remains reachable on a narrow, short viewport', async
     { status: 'HAS_ACCESS', env: 'stage' },
     { status: 'ELIGIBLE', env: 'stage' },
     { status: 'ELIGIBLE', env: 'prod' },
-  ].forEach(({ status, env }) => {
-    test(`${mode}: ${status} immediately redirects in ${env} without success content or a timer`, async ({ page }) => {
+    { status: 'ELIGIBLE', env: 'stage', sdid: 'ABCD1234' },
+    { status: 'ELIGIBLE', env: 'prod', sdid: 'ABCD1234' },
+  ].forEach(({ status, env, sdid }) => {
+    const cgen = sdid ? ` with landing page sdid ${sdid}` : ' without an sdid';
+    test(`${mode}: ${status} immediately redirects in ${env}${cgen} without success content or a timer`, async ({ page }) => {
       await captureAnalytics(page);
       let endpoint;
       await page.route(service, (route) => {
@@ -569,19 +572,20 @@ test('long validation copy remains reachable on a narrow, short viewport', async
       });
       let beforeNavigation;
       await captureNavigation(page, (state) => { beforeNavigation = state; });
+      const query = `env=${env}${sdid ? `&sdid=${sdid}` : ''}`;
       if (mode === 'modal') {
-        await open(page, `?env=${env}`);
+        await open(page, `?${query}`);
       } else {
-        await page.goto(`${fixture}?inline&env=${env}`);
+        await page.goto(`${fixture}?inline&${query}`);
         await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
       }
       await freeze(page);
       await page.getByRole('textbox', { name: 'College email address' }).fill(' student@School.Example.ORG ');
       await expect(page.getByRole('checkbox')).not.toBeChecked();
       await page.getByRole('textbox', { name: 'College email address' }).press('Enter');
-      const destination = env === 'prod'
-        ? 'https://www.adobe.com/apps/all/all-platforms/a/school.example.org?assign_pac=PA-2300&sdid=XFWLH43Y'
-        : stageDestination;
+      const destination = (env === 'prod'
+        ? 'https://www.adobe.com/apps/all/all-platforms/a/school.example.org?assign_pac=PA-2300'
+        : stageDestination) + (sdid ? `&sdid=${sdid}` : '');
       await expect(page).toHaveURL(destination);
       expect(endpoint).toBe(`https://edu-org${env === 'prod' ? '' : '-stage'}.adobe.io/v1/entitlements`);
       await expect.poll(() => beforeNavigation).toMatchObject({ state: 'form', result: false, cta: false });
